@@ -1,0 +1,34 @@
+.breadboard {
+    position: absolute;
+    left: 600px;
+    top: 100px;
+    z-index: 7;
+    scale:50%;
+}
+
+.green-button {
+    position: absolute;
+    left: 600px;
+    top: 100px;
+    z-index: 8;
+    scale:50%;
+    filter: drop-shadow(0 0 .9rem #efa675ac);
+}
+
+.yellow-button {
+    position: absolute;
+    left: 605px;
+    top: 110px;
+    z-index: 8;
+    scale:50%;
+    filter: drop-shadow(0 0 .9rem #518425ac);
+}
+
+.red-button {
+    position: absolute;
+    left: 610px;
+    top: 120px;
+    z-index: 8;
+    scale:50%;
+    filter: drop-shadow(0 0 .9rem #ca2a15ac);
+}

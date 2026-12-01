@@ -27,6 +27,7 @@ body {
     left: 200px;
     top: 100px;
     z-index: 5;
+    scale: 50%;
 }
 .computer-light {
     position: absolute;
@@ -34,16 +35,17 @@ body {
     top: 100px;
     z-index: 6;
     animation: computer-light 6s infinite;
+    scale:50%;
 }
 
 @keyframes computer-light {
     0%, 5%,27%, 48%, 71%, 100% {
         opacity: 1;
-        filter: drop-shadow(0 0 .24rem #59c7d0);
+        filter: drop-shadow(0 0 .9rem #59c7d0);
     }
     29%, 50%, 73%, 85% {
         opacity: 0.6;
-        filter: drop-shadow(0 0 .24rem #59c7d0);
+        filter: drop-shadow(0 0 .5rem #59c7d0);
     }
     9%, 30%, 51%, 90% {
         opacity: 0.2;

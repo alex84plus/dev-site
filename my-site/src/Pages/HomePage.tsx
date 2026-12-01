@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import './Styles/theme.css';
 
 import computerScreen from '../assets/Art/computer-screen.png';
 import computerLight from '../assets/Art/computer-light.png';
+import { LightRopes } from './Components/LightRopes';
+
 
 
 export default function HomePage() {
@@ -21,6 +23,8 @@ export default function HomePage() {
         {/* Home page is made of two sections, 
         an interactive art based navigation interface
         and a regular navigation bar sidebar. */}
+
+        <LightRopes />
 
         <div className="home-page-content">
             {/* Right. */}
