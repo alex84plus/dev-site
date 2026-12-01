@@ -1,4 +1,8 @@
 import { Routes, Route, Navigate } from 'react-router';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import PortfolioPage from './pages/PortfolioPage';
+import ProjectsPage from './pages/ProjectsPage';
 // Site has several parts.
 // An interactive homepage, an about section, an art portfolio page, and a projects page!
 

@@ -1,0 +1,36 @@
+.home-page {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #130b09;
+    overflow: hidden;
+}
+
+.computer-screen {
+    position: absolute;
+    left: 200px;
+    top: 100px;
+    z-index: 5;
+}
+.computer-light {
+    position: absolute;
+    left: 200px;
+    top: 100px;
+    z-index: 6;
+    animation: computer-light 6s infinite;
+}
+
+@keyframes computer-light {
+    0%, 5%,27%, 48%, 71%, 100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 .24rem #59c7d0);
+    }
+    29%, 50%, 73%, 85% {
+        opacity: 0.6;
+        filter: drop-shadow(0 0 .24rem #59c7d0);
+    }
+    9%, 30%, 51%, 90% {
+        opacity: 0.2;
+        filter: drop-shadow(0 0 .24rem #59c7d0);
+    }
+}
