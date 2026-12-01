@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import './Styles/theme.css';
 
+import computerScreen from '../assets/Art/computer-screen.png';
+import computerLight from '../assets/Art/computer-light.png';
+
 
 export default function HomePage() {
  const navigate = useNavigate();
@@ -23,10 +26,10 @@ export default function HomePage() {
             {/* Right. */}
             <div className="interface">
                 <div className="computer-screen">
-                    <img src="/images/computer-screen.png" alt="Projects" onClick={computerClick} />
+                    <img src={computerScreen} alt="Projects" onClick={computerClick} />
                 </div>
                 <div className="computer-light">
-                    <img src="/images/computer-light.png" alt="Projects" onClick={computerClick} />
+                    <img src={computerLight} alt="Projects" onClick={computerClick} />
                 </div>
             </div>
             {/* Left. */}
