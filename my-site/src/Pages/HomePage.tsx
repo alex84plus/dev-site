@@ -9,7 +9,7 @@ export default function HomePage() {
     document.title = 'Home - My Site';
   }, []);
 
-  const computerClick = (event: React.MouseEvent<HTMLImageElement>) => {
+  const computerClick = () => {
     navigate('/projects');
   };
 
