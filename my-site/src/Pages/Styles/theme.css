@@ -52,3 +52,64 @@ body {
         filter: drop-shadow(0 0 .24rem #59c7d0);
     }
 }
+
+.light-ropes {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    pointer-events: none;
+}
+
+.light-ropes canvas {
+    display: block;
+    pointer-events: auto;
+}
+
+.rope-1 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: min(900px, 70%);
+}
+
+.rope-2 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: min(450px, 35%);
+}
+
+.breadboard {
+    position: absolute;
+    left: 600px;
+    top: 100px;
+    z-index: 7;
+    scale:50%;
+}
+
+.green-button {
+    position: absolute;
+    left: 600px;
+    top: 100px;
+    z-index: 8;
+    scale:50%;
+    filter: drop-shadow(0 0 .9rem #efa675ac);
+}
+
+.yellow-button {
+    position: absolute;
+    left: 605px;
+    top: 110px;
+    z-index: 8;
+    scale:50%;
+    filter: drop-shadow(0 0 .9rem #518425ac);
+}
+
+.red-button {
+    position: absolute;
+    left: 610px;
+    top: 120px;
+    z-index: 8;
+    scale:50%;
+    filter: drop-shadow(0 0 .9rem #ca2a15ac);
+}

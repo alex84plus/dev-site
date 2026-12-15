@@ -1,15 +1,40 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import './Styles/theme.css';
-
+// Computer screen
 import computerScreen from '../assets/Art/computer-screen.png';
 import computerLight from '../assets/Art/computer-light.png';
+// Lights
+import redButton from '../../assets/Art/red-button.png';
+import yellowButton from '../../assets/Art/yellow-button.png';
+import greenButton from '../../assets/Art/green-button.png';
+// Verlet ropes
 import { LightRopes } from './Components/LightRopes';
+
+import {
+    INITIAL_POWER,
+    LIGHT_CONFIG
+} from './Components/LightRopes';
+
+import type {
+    LightColor,
+    LightPowerMap
+} from './Components/LightRopes';
 
 
 
 export default function HomePage() {
  const navigate = useNavigate();
+
+ const [power, setPower] = useState<LightPowerMap>(INITIAL_POWER);
+
+  const toggleColor = (color: LightColor) => {
+    setPower((prevPower) => ({
+      ...prevPower,
+      [color]: !prevPower[color],
+    }));
+  };
+
   useEffect(() => {
     document.title = 'Home - My Site';
   }, []);
@@ -24,7 +49,7 @@ export default function HomePage() {
         an interactive art based navigation interface
         and a regular navigation bar sidebar. */}
 
-        <LightRopes />
+        <LightRopes activeColors={power} />
 
         <div className="home-page-content">
             {/* Right. */}
@@ -35,6 +60,20 @@ export default function HomePage() {
                 <div className="computer-light">
                     <img src={computerLight} alt="Projects" onClick={computerClick} />
                 </div>
+            </div>
+            <div className="light-switch">
+              <div className="red-button">
+                  <img src={redButton} onClick={() => toggleColor('red')} />
+              </div>
+              <div className="yellow-button">
+                  <img src={yellowButton} onClick={() => toggleColor('yellow')} />
+              </div>
+              <div className="green-button">
+                  <img src={greenButton} onClick={() => toggleColor('green')} />
+              </div>
+              <div className="breadboard">
+                  <img src="/assets/Art/light-switch.png" />
+              </div>
             </div>
             {/* Left. */}
             <div className="navigation-sidebar">
