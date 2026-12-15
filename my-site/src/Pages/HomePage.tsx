@@ -72,7 +72,7 @@ export default function HomePage() {
                   <img src={greenButton} onClick={() => toggleColor('green')} />
               </div>
               <div className="breadboard">
-                  <img src="/assets/Art/light-switch.png" />
+                  <img src="../assets/Art/light-switch.png" />
               </div>
             </div>
             {/* Left. */}
