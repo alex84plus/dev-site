@@ -8,6 +8,7 @@ import computerLight from '../assets/Art/computer-light.png';
 import redButton from '../assets/Art/red-light-button.png';
 import yellowButton from '../assets/Art/yellow-light-button.png';
 import greenButton from '../assets/Art/green-light-button.png';
+import breadboard from '../assets/Art/light-switch.png';
 // Verlet ropes
 import { LightRopes } from './Components/LightRopes';
 
@@ -63,16 +64,16 @@ export default function HomePage() {
             </div>
             <div className="light-switch">
               <div className="red-button">
-                  <img src={redButton} onClick={() => toggleColor('red')} />
+                  <img src={redButton} alt="Red Light" onClick={() => toggleColor('red')} />
               </div>
               <div className="yellow-button">
                   <img src={yellowButton} onClick={() => toggleColor('yellow')} />
               </div>
               <div className="green-button">
-                  <img src={greenButton} onClick={() => toggleColor('green')} />
+                  <img src={greenButton} alt="Green Light" onClick={() => toggleColor('green')} />
               </div>
               <div className="breadboard">
-                  <img src="../assets/Art/light-switch.png" />
+                  <img src={breadboard} alt="Light Switch" />
               </div>
             </div>
             {/* Left. */}

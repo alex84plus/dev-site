@@ -76,7 +76,7 @@ body {
     position: absolute;
     left: 0;
     top: 0;
-    width: min(800px, 35%);
+    width: min(800px, 90%);
 }
 
 .breadboard {
@@ -84,11 +84,12 @@ body {
     left: 850px;
     top: 180px;
     z-index: 7;
+    scale: 50%;
 }
 
 .green-button {
     position: absolute;
-    left: 815x;
+    left: 815px;
     top: 135px;
     z-index: 8;
     scale:50%;

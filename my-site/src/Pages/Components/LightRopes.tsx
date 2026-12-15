@@ -318,7 +318,7 @@ export default function VerletLightRope({
         ctx.restore();
       }
 
-      ctx.fillStyle = "#777";
+      ctx.fillStyle = "#3a2006";
       for (const p of nodes) {
         if (p.invMass !== 0) continue;
         ctx.beginPath();
