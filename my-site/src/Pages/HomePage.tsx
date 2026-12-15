@@ -5,9 +5,9 @@ import './Styles/theme.css';
 import computerScreen from '../assets/Art/computer-screen.png';
 import computerLight from '../assets/Art/computer-light.png';
 // Lights
-import redButton from '../assets/Art/red-button.png';
-import yellowButton from '../assets/Art/yellow-button.png';
-import greenButton from '../assets/Art/green-button.png';
+import redButton from '../assets/Art/red-light-button.png';
+import yellowButton from '../assets/Art/yellow-light-button.png';
+import greenButton from '../assets/Art/green-light-button.png';
 // Verlet ropes
 import { LightRopes } from './Components/LightRopes';
 

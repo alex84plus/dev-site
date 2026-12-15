@@ -40,21 +40,21 @@ export type LightConfig = {
 
 export const LIGHT_CONFIG: Record<LightColor, LightConfig> = {
     red: {
-        src: "/assets/lights/red.png",
+        src: "/assets/Art/red-light.png",
         label: "Red",
         glowColor: "#ca2a15ac",
         glowBlur: 10,
         color: "#ca2a15ac"
     },
     green: {
-        src: "/assets/lights/green.png",
+        src: "/assets/Art/green-light.png",
         label: "Green",
         glowColor: "#518425ac",
         glowBlur: 10,
         color: "#518425ac"
     },
     yellow: {
-        src: "/assets/lights/yellow.png",
+        src: "/assets/Art/yellow-light.png",
         label: "Yellow",
         glowColor: "#efa675ac",
         glowBlur: 10,
