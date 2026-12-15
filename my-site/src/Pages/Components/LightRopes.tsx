@@ -1,4 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+
+// Import from src/assets so Vite includes the actual PNGs in production builds.
+import redLight from '../../assets/Art/red-light.png';
+import yellowLight from '../../assets/Art/yellow-light.png';
+import greenLight from '../../assets/Art/green-light.png';
 
 {/* Rope verlet integration recycled from sandbox test */}
 
@@ -35,26 +40,26 @@ export type LightConfig = {
   label: string;
   glowColor: string;
   glowBlur: number;
-  color: string; // Button and fallback sprite color
+  color: string; // Button color
 };
 
 export const LIGHT_CONFIG: Record<LightColor, LightConfig> = {
     red: {
-        src: "/assets/Art/red-light.png",
+        src: redLight,
         label: "Red",
         glowColor: "#ca2a15ac",
         glowBlur: 10,
         color: "#ca2a15ac"
     },
     green: {
-        src: "/assets/Art/green-light.png",
+        src: greenLight,
         label: "Green",
         glowColor: "#518425ac",
         glowBlur: 10,
         color: "#518425ac"
     },
     yellow: {
-        src: "/assets/Art/yellow-light.png",
+        src: yellowLight,
         label: "Yellow",
         glowColor: "#efa675ac",
         glowBlur: 10,
@@ -79,7 +84,6 @@ export interface VerletLightRopeProps {
     width?: number;
     height?: number;
     lightScale?: number;
-    sheetLayout?: "horizontal" | "vertical";
 }
 
 const FRAME_WIDTH = 82;
@@ -139,7 +143,6 @@ export default function VerletLightRope({
   ropeLength,
   segments = 28,
   lightScale = 0.6,
-  sheetLayout = "horizontal",
 }: VerletLightRopeProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(activeColors);
@@ -167,8 +170,31 @@ export default function VerletLightRope({
     const images: Record<LightColor, HTMLImageElement> = {
       red: new Image(), yellow: new Image(), green: new Image(),
     };
+    const loadedSprites = new Set<LightColor>();
+
     for (const color of COLORS) {
-      images[color].src = LIGHT_CONFIG[color].src;
+      const image = images[color];
+      const src = LIGHT_CONFIG[color].src;
+
+      // Register handlers before assigning src, including for cached images.
+      image.onload = () => {
+        const w = image.naturalWidth;
+        const h = image.naturalHeight;
+        if (w !== FRAME_WIDTH * 2 || h !== FRAME_HEIGHT) {
+          console.error(
+            `[LightRopes] Invalid ${color} sprite sheet (${w}x${h}): ${src}. ` +
+            `Expected ${FRAME_WIDTH * 2}x${FRAME_HEIGHT} with two horizontal ` +
+            `${FRAME_WIDTH}x${FRAME_HEIGHT} frames.`
+          );
+          return;
+        }
+        loadedSprites.add(color);
+      };
+      image.onerror = () => {
+        loadedSprites.delete(color);
+        console.error(`[LightRopes] Failed to load ${color} sprite sheet: ${src}`);
+      };
+      image.src = src;
     }
 
     const colors = lightKey ? lightKey.split(",") as LightColor[] : [];
@@ -271,12 +297,15 @@ export default function VerletLightRope({
       ctx.stroke();
 
       for (const light of bulbs) {
+        // Only render successfully loaded and validated PNG sprite sheets.
+        // Missing or invalid sprites are invisible, with no fallback artwork.
+        if (!loadedSprites.has(light.color)) continue;
+
+        const image = images[light.color];
         const config = LIGHT_CONFIG[light.color];
         const on = activeRef.current[light.color];
         const frame = on ? 0 : 1;
-        const image = images[light.color];
-        const sx = sheetLayout === "horizontal" ? frame * FRAME_WIDTH : 0;
-        const sy = sheetLayout === "vertical" ? frame * FRAME_HEIGHT : 0;
+        const sx = frame * FRAME_WIDTH;
         ctx.save();
         ctx.translate(light.attachment.x, light.attachment.y);
         ctx.rotate(lightAngle(light));
@@ -284,20 +313,8 @@ export default function VerletLightRope({
           ctx.shadowColor = config.glowColor;
           ctx.shadowBlur = config.glowBlur * dpr;
         }
-        if (image.complete && image.naturalWidth >= sx + FRAME_WIDTH &&
-            image.naturalHeight >= sy + FRAME_HEIGHT) {
-          ctx.drawImage(image, sx, sy, FRAME_WIDTH, FRAME_HEIGHT,
-            -spriteW / 2, 0, spriteW, spriteH);
-        } else {
-          // A simple placeholder keeps the component usable before assets load.
-          ctx.fillStyle = "#555";
-          ctx.fillRect(-spriteW * 0.18, 0, spriteW * 0.36, spriteH * 0.25);
-          ctx.fillStyle = config.color;
-          ctx.globalAlpha = on ? 1 : 0.35;
-          ctx.beginPath();
-          ctx.ellipse(0, spriteH * 0.59, spriteW * 0.42, spriteH * 0.35, 0, 0, 2 * Math.PI);
-          ctx.fill();
-        }
+        ctx.drawImage(image, sx, 0, FRAME_WIDTH, FRAME_HEIGHT,
+          -spriteW / 2, 0, spriteW, spriteH);
         ctx.restore();
       }
 
@@ -322,6 +339,7 @@ export default function VerletLightRope({
     function hitTest(point: Anchor): Light | undefined {
       for (let i = bulbs.length - 1; i >= 0; i--) {
         const light = bulbs[i];
+        if (!loadedSprites.has(light.color)) continue;
         const angle = lightAngle(light);
         const dx = point.x - light.attachment.x;
         const dy = point.y - light.attachment.y;
@@ -388,6 +406,10 @@ export default function VerletLightRope({
 
     return () => {
       cancelAnimationFrame(frameId);
+      for (const color of COLORS) {
+        images[color].onload = null;
+        images[color].onerror = null;
+      }
       if (drag && canvas.hasPointerCapture(drag.pointerId)) canvas.releasePointerCapture(drag.pointerId);
       canvas.removeEventListener("pointerdown", pointerDown);
       canvas.removeEventListener("pointermove", pointerMove);
@@ -397,7 +419,7 @@ export default function VerletLightRope({
       canvas.style.cursor = "default";
     };
   }, [width, height, startX, startY, endX, endY, anchorMode, ropeLength,
-      segments, lightScale, sheetLayout, lightKey]);
+      segments, lightScale, lightKey]);
 
   return (
     <canvas ref={canvasRef} 
@@ -420,12 +442,12 @@ export function LightRopes({
           activeColors={activeColors}
           lights={["red", "yellow", "green", "red", "yellow", "green"]}
           anchorMode="both"
-          startAnchor={{ x: 600, y: 55 }}
+          startAnchor={{ x: 800, y: 55 }}
           endAnchor={{ x: 200, y: 55 }}
           width={900}
           height={760}
           segments={28}
-          ropeLength={500}
+          ropeLength={700}
           lightScale={0.6}
           />
       </div>
@@ -439,7 +461,7 @@ export function LightRopes({
           width={900}
           height={760}
           segments={28}
-          ropeLength={300}
+          ropeLength={600}
           lightScale={0.6}
           />
       </div>
