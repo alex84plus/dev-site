@@ -145,6 +145,7 @@ export default function VerletLightRope({
   lightScale = 0.6,
 }: VerletLightRopeProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hitLayerRef = useRef<SVGSVGElement>(null);
   const activeRef = useRef(activeColors);
 
   // Updating the light switches must not rebuild the physics simulation.
@@ -158,7 +159,8 @@ export default function VerletLightRope({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const hitLayer = hitLayerRef.current;
+    if (!canvas || !hitLayer) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -263,6 +265,22 @@ export default function VerletLightRope({
       links.push({ a: attachment, b: bob, length: pendulumLength });
     });
 
+    // Transparent interaction regions follow the rendered sprites. The canvas
+    // and the rest of the overlay never intercept clicks on other ropes or UI.
+    const hitRegions = bulbs.map(() => {
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", String(-spriteW / 2));
+      rect.setAttribute("y", "0");
+      rect.setAttribute("width", String(spriteW));
+      rect.setAttribute("height", String(spriteH));
+      rect.setAttribute("fill", "transparent");
+      rect.style.pointerEvents = "none";
+      rect.style.cursor = "grab";
+      rect.style.touchAction = "none";
+      hitLayer.appendChild(rect);
+      return rect;
+    });
+
     const particles = [...nodes, ...bulbs.map(b => b.bob)];
     let drag: { pointerId: number; light: Light; target: Anchor; offset: Anchor } | null = null;
 
@@ -296,10 +314,17 @@ export default function VerletLightRope({
       nodes.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
       ctx.stroke();
 
-      for (const light of bulbs) {
-        // Only render successfully loaded and validated PNG sprite sheets.
-        // Missing or invalid sprites are invisible, with no fallback artwork.
-        if (!loadedSprites.has(light.color)) continue;
+      for (let i = 0; i < bulbs.length; i++) {
+        const light = bulbs[i];
+        const region = hitRegions[i];
+        // Missing or invalid sprites are invisible and cannot be dragged.
+        if (!loadedSprites.has(light.color)) {
+          region.style.pointerEvents = "none";
+          continue;
+        }
+        const angle = lightAngle(light);
+        region.setAttribute("transform", `translate(${light.attachment.x} ${light.attachment.y}) rotate(${angle * 180 / Math.PI})`);
+        region.style.pointerEvents = "all";
 
         const image = images[light.color];
         const config = LIGHT_CONFIG[light.color];
@@ -308,7 +333,7 @@ export default function VerletLightRope({
         const sx = frame * FRAME_WIDTH;
         ctx.save();
         ctx.translate(light.attachment.x, light.attachment.y);
-        ctx.rotate(lightAngle(light));
+        ctx.rotate(angle);
         if (on) {
           ctx.shadowColor = config.glowColor;
           ctx.shadowBlur = config.glowBlur * dpr;
@@ -318,7 +343,7 @@ export default function VerletLightRope({
         ctx.restore();
       }
 
-      ctx.fillStyle = "#3a2006";
+      ctx.fillStyle = "#777";
       for (const p of nodes) {
         if (p.invMass !== 0) continue;
         ctx.beginPath();
@@ -360,33 +385,31 @@ export default function VerletLightRope({
         target: { x: light.bob.x, y: light.bob.y },
         offset: { x: light.bob.x - point.x, y: light.bob.y - point.y },
       };
-      canvas!.setPointerCapture(event.pointerId);
-      canvas!.style.cursor = "grabbing";
+      hitLayer!.setPointerCapture(event.pointerId);
+      hitLayer!.style.cursor = "grabbing";
+      hitRegions[bulbs.indexOf(light)].style.cursor = "grabbing";
     }
 
     function pointerMove(event: PointerEvent) {
+      if (!drag || drag.pointerId !== event.pointerId) return;
       const point = pointerPosition(event);
-      if (!drag) {
-        canvas!.style.cursor = hitTest(point) ? "grab" : "default";
-        return;
-      }
-      if (drag.pointerId !== event.pointerId) return;
       drag.target.x = Math.max(0, Math.min(width, point.x + drag.offset.x));
       drag.target.y = Math.max(0, Math.min(height, point.y + drag.offset.y));
     }
 
     function pointerEnd(event: PointerEvent) {
       if (!drag || drag.pointerId !== event.pointerId) return;
+      hitRegions[bulbs.indexOf(drag.light)].style.cursor = "grab";
       drag = null;
-      if (canvas!.hasPointerCapture(event.pointerId)) canvas!.releasePointerCapture(event.pointerId);
-      canvas!.style.cursor = "default";
+      if (hitLayer!.hasPointerCapture(event.pointerId)) hitLayer!.releasePointerCapture(event.pointerId);
+      hitLayer!.style.cursor = "";
     }
 
-    canvas.addEventListener("pointerdown", pointerDown);
-    canvas.addEventListener("pointermove", pointerMove);
-    canvas.addEventListener("pointerup", pointerEnd);
-    canvas.addEventListener("pointercancel", pointerEnd);
-    canvas.addEventListener("lostpointercapture", pointerEnd);
+    hitLayer.addEventListener("pointerdown", pointerDown);
+    hitLayer.addEventListener("pointermove", pointerMove);
+    hitLayer.addEventListener("pointerup", pointerEnd);
+    hitLayer.addEventListener("pointercancel", pointerEnd);
+    hitLayer.addEventListener("lostpointercapture", pointerEnd);
 
     let frameId = 0;
     let previousTime = performance.now();
@@ -410,26 +433,37 @@ export default function VerletLightRope({
         images[color].onload = null;
         images[color].onerror = null;
       }
-      if (drag && canvas.hasPointerCapture(drag.pointerId)) canvas.releasePointerCapture(drag.pointerId);
-      canvas.removeEventListener("pointerdown", pointerDown);
-      canvas.removeEventListener("pointermove", pointerMove);
-      canvas.removeEventListener("pointerup", pointerEnd);
-      canvas.removeEventListener("pointercancel", pointerEnd);
-      canvas.removeEventListener("lostpointercapture", pointerEnd);
-      canvas.style.cursor = "default";
+      if (drag && hitLayer.hasPointerCapture(drag.pointerId)) hitLayer.releasePointerCapture(drag.pointerId);
+      hitLayer.removeEventListener("pointerdown", pointerDown);
+      hitLayer.removeEventListener("pointermove", pointerMove);
+      hitLayer.removeEventListener("pointerup", pointerEnd);
+      hitLayer.removeEventListener("pointercancel", pointerEnd);
+      hitLayer.removeEventListener("lostpointercapture", pointerEnd);
+      hitLayer.style.cursor = "";
+      for (const region of hitRegions) region.remove();
     };
   }, [width, height, startX, startY, endX, endY, anchorMode, ropeLength,
       segments, lightScale, lightKey]);
 
   return (
-    <canvas ref={canvasRef} 
-    width={width} height={height}
-    style={{display: "block",
-      width: "100%", height: "auto", touchAction: "none"
-    }} />
+    <div style={{ position: "relative", width: "100%", pointerEvents: "none" }}>
+      <canvas
+        ref={canvasRef}
+        width={width}
+        height={height}
+        aria-label="Interactive rope with draggable hanging lights"
+        style={{ display: "block", width: "100%", height: "auto", pointerEvents: "none" }}
+      />
+      <svg
+        ref={hitLayerRef}
+        viewBox={`0 0 ${width} ${height}`}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", touchAction: "none", overflow: "hidden" }}
+      />
+    </div>
   );
 }
-
 export function LightRopes({
     activeColors
 }: {
