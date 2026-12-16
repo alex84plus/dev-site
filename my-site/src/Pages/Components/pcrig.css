@@ -1,5 +1,5 @@
 .rig {
-  z-index:5;
+  z-index:6;
   width:0;
   height:0;
   position:absolute;
@@ -23,7 +23,7 @@
 }
 .pc-upperarm {
   transform-origin:27px 185px;
-  z-index:6;
+  z-index:7;
   top:-175px;
   left:230px;
   transform: rotate(-30deg);
@@ -31,7 +31,7 @@
 }
 .pc-forearm {
   transform-origin:18px 175px;
-  z-index:7;
+  z-index:8;
   top:-170px;
   left:10px;
   transform: rotate(60deg);
@@ -39,7 +39,7 @@
 }
 .monitor {
   transform-origin:110px 335px;
-  z-index:8;
+  z-index:9;
   top:-350px;
   left:-150px;
   animation: mon-idle 6s ease-in-out infinite;
@@ -49,24 +49,24 @@
   position: absolute;
   scale:50%;
   z-index:8;
-  top:0;
-  left: 300;
+  top:550px;
+  left:345px;
   animation: keyboard 6s ease-in-out infinite;
 }
 
 @keyframes upper-idle {
-    0%, 100% { transform: rotate(0deg);}
-    50% { transform: rotate(15deg);}
+    0%, 100% { transform: rotate(-25deg);}
+    45% { transform: rotate(-40deg);}
 }
 
 @keyframes fore-idle {
-    0%, 100% { transform: rotate(0deg);}
-    50% { transform: roatet(-20deg);}
+    0%, 100% { transform: rotate(60deg);}
+    60% { transform: roatet(75deg);}
 }
 
 @keyframes mon-idle {
     0%, 100% { transform: rotate(0deg);}
-    50% { transform: rotate(10deg);}
+    75% { transform: rotate(10deg);}
 }
 
 @keyframes keyboard {

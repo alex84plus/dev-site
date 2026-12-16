@@ -8,6 +8,7 @@ interface SpriteConfig {
     height: number;
     frames: number;
     fps: number;
+    frameDurations?: number[];
 }
 
 class Sprite {
@@ -15,32 +16,60 @@ class Sprite {
     width: number;
     height: number;
     frames: number;
+
     current = 0;
-    duration: number;
     elapsedTime = 0;
 
+    duration: number;
+    direction = 1;
+    frameDurations: number[];
 
     constructor(config: SpriteConfig) {
         this.width = config.width;
         this.height = config.height;
         this.frames = config.frames;
+
         this.duration = 1000 / config.fps;
+
+        this.frameDurations = config.frameDurations
+            ?? Array(config.frames).fill(this.duration);
+
         this.image = new Image();
         this.image.src = config.image;
     }
 
     update(time: number): void {
         this.elapsedTime += time;
-        while (this.elapsedTime >= this.duration){
-            this.current = (this.current + 1) % this.frames;
-            this.elapsedTime -= this.duration;
+
+        while (
+            this.elapsedTime >=
+            (this.frameDurations[this.current] ?? this.duration)
+        ) {
+            this.elapsedTime -=
+                this.frameDurations[this.current] ?? this.duration;
+
+            if (this.frames <= 1) return;
+
+            if (this.current === this.frames - 1) {
+                this.direction = -1;
+            } else if (this.current === 0) {
+                this.direction = 1;
+            }
+
+            this.current += this.direction;
         }
     }
 
-    draw(ctx: CanvasRenderingContext2D, x: number, y: number, scale = 1) {
-        if(!this.image.complete) return;
+    draw(
+        ctx: CanvasRenderingContext2D,
+        x: number,
+        y: number,
+        scale = 1
+    ): void {
+        if (!this.image.complete || !this.image.naturalWidth) return;
+
         const srcx = this.current * this.width;
-        const srcy = this.current * this.height;
+        const srcy = 0;
 
         ctx.drawImage(
             this.image,
@@ -52,7 +81,7 @@ class Sprite {
             y,
             this.width * scale,
             this.height * scale
-        )
+        );
     }
 }
 
@@ -73,26 +102,39 @@ export default function TypingSquirrel() {
             width: 1120,
             height: 1028,
             frames: 5,
-            fps: 1
+            fps: 5,
+            frameDurations: [
+                1500,
+                800,
+                600,
+                800,
+                1000,
+            ]
         });
 
         let animationId: number;
         let lastTime: number | null = null;
 
         function animate(timestamp: number) {
-            if(!canvas || !ctx) return;
-            const time = lastTime === null ? 0 : timestamp - lastTime;
-            lastTime = time;
+            if (!canvas || !ctx) return;
+
+            const time = lastTime === null
+                ? 0
+                : timestamp - lastTime;
+
+            lastTime = timestamp;
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            if ( squirrelSprite.image.complete && squirrelSprite.image.naturalWidth > 0) {
+            if (
+                squirrelSprite.image.complete &&
+                squirrelSprite.image.naturalWidth > 0
+            ) {
                 squirrelSprite.update(time);
                 squirrelSprite.draw(ctx, 0, 0);
             }
 
             animationId = requestAnimationFrame(animate);
-
         }
 
         animationId = requestAnimationFrame(animate);

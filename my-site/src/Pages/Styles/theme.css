@@ -113,8 +113,8 @@ body {
 
 .squirrel {
     position: absolute;
-    left: 600;
-    top: 100;
+    left: 265px;
+    top: 75px;
     scale: 50%;
     z-index: 11;
     pointer-events: none;
