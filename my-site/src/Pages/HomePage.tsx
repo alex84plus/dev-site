@@ -14,6 +14,7 @@ import breadboard from '../assets/Art/light-switch.png';
 import { LightRopes } from './Components/LightRopes';
 // Squirrel computer
 import MovingPC from './Components/MovingPC';
+// Typing squirrel...
 
 import {
     INITIAL_POWER,
@@ -24,6 +25,7 @@ import type {
     LightColor,
     LightPowerMap
 } from './Components/LightRopes';
+import TypingSquirrel from './Components/TypingSquirrel';
 
 
 
@@ -55,6 +57,7 @@ export default function HomePage() {
 
         <LightRopes activeColors={power} />
         <MovingPC />
+        <TypingSquirrel />
 
         <div className="home-page-content">
             {/* Right. */}

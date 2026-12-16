@@ -6,6 +6,7 @@ import keyboard from '../../assets/Art/keyboard.png';
 
 export default function MovingPC() {
     return (
+    <div className="squirrelpc">
         <div className="rig">
             <div className="bone pc">
                 <img src={pc}></img>
@@ -19,9 +20,10 @@ export default function MovingPC() {
                     </div>
                 </div>
             </div>
-            <div className="keyboard">
-                <img src={keyboard}></img>
-            </div>
         </div>
+        <div className="keyboard">
+            <img src={keyboard}></img>
+        </div>
+    </div>
     )
 };

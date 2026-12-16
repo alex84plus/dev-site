@@ -1,46 +1,82 @@
 .rig {
-    position: absolute;
-    left: 50px;
-    top: 275px;
-    z-index: 5;
-    width: 0;
-    height: 0;
+  z-index:5;
+  width:0;
+  height:0;
+  position:absolute;
+  top:550px;
+  left:75px
 }
-
 .bone {
-    position: absolute;
-    will-change: transform;
+  will-change:transform;
+  position:absolute
 }
-
 .bone img {
-    display: block;
-    user-select: none;
-    pointer-events: none;
+  -webkit-user-select:none;
+  user-select:none;
+  pointer-events:none;
+  display:block
 }
-
 .pc {
-    left:0;
-    top: 0;
+  top:0;
+  left:0;
+  scale: 50%;
 }
-
 .pc-upperarm {
-    left: 50px;
-    top: 250;
-    transform-origin: 27px 185px;
-    z-index: 6;
+  transform-origin:27px 185px;
+  z-index:6;
+  top:-175px;
+  left:230px;
+  transform: rotate(-30deg);
+  animation: upper-idle 6s ease-in-out infinite;
 }
-
 .pc-forearm {
-    left: 50px;
-    top: 50px;
-    transform-origin: 18px 175px;
-    z-index: 7;
-
+  transform-origin:18px 175px;
+  z-index:7;
+  top:-170px;
+  left:10px;
+  transform: rotate(60deg);
+  animation: fore-idle 6s ease-in-out infinite;
+}
+.monitor {
+  transform-origin:110px 335px;
+  z-index:8;
+  top:-350px;
+  left:-150px;
+  animation: mon-idle 6s ease-in-out infinite;
 }
 
-.monitor {
-    left: 50px;
-    top: 50px;
-    transform-origin: 110px 335px;
-    z-index: 8;
+.keyboard {
+  position: absolute;
+  scale:50%;
+  z-index:8;
+  top:0;
+  left: 300;
+  animation: keyboard 6s ease-in-out infinite;
+}
+
+@keyframes upper-idle {
+    0%, 100% { transform: rotate(0deg);}
+    50% { transform: rotate(15deg);}
+}
+
+@keyframes fore-idle {
+    0%, 100% { transform: rotate(0deg);}
+    50% { transform: roatet(-20deg);}
+}
+
+@keyframes mon-idle {
+    0%, 100% { transform: rotate(0deg);}
+    50% { transform: rotate(10deg);}
+}
+
+@keyframes keyboard {
+    0%, 10%, 60%, 100% {
+        transform: rotate(0deg);
+    }
+    15%, 20%, 25%, 30%, 40%, 55% {
+        transform: rotate(10deg);
+    }
+    17%, 22%, 28%, 35%, 47% {
+        transform: rotate(-10deg);
+    }
 }

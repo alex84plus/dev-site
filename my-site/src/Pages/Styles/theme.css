@@ -110,3 +110,12 @@ body {
     scale:50%;
     filter: drop-shadow(0 0 .9rem #ca2a15ac);
 }
+
+.squirrel {
+    position: absolute;
+    left: 600;
+    top: 100;
+    scale: 50%;
+    z-index: 11;
+    pointer-events: none;
+}

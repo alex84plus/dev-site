@@ -490,8 +490,8 @@ export function LightRopes({
           activeColors={activeColors}
           lights={["red", "yellow", "green", "red", "yellow"]}
           anchorMode="start"
-          startAnchor={{ x: 200, y: 55 }}
-          endAnchor={{ x: 50, y: 355 }}
+          startAnchor={{ x: 50, y: 55 }}
+          endAnchor={{ x: 200, y: 355 }}
           width={900}
           height={760}
           segments={28}
