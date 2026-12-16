@@ -3,7 +3,6 @@ import pc from '../../assets/Art/pc.png';
 import pcforearm from '../../assets/Art/pc-forearm.png';
 import pcupperarm from '../../assets/Art/pc-upperarm.png';
 import keyboard from '../../assets/Art/keyboard.png';
-import pclight from '../../assets/Art/pc-light.png';
 
 export default function MovingPC() {
     return (
