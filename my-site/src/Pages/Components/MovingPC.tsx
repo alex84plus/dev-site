@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import monitor from '../../assets/Art/monitor.png';
 import pc from '../../assets/Art/pc.png';
 import pcforearm from '../../assets/Art/pc-forearm.png';
@@ -12,11 +10,11 @@ export default function MovingPC() {
         <div className="rig">
             <div className="bone pc">
                 <img src={pc}></img>
-                <div className="pc-upperarm">
+                <div className="bone pc-upperarm">
                     <img src={pcupperarm}></img>
-                    <div className="pc-forearm">
+                    <div className="bone pc-forearm">
                         <img src={pcforearm}></img>
-                        <div className="monitor">
+                        <div className="bone monitor">
                             <img src={monitor}></img>
                         </div>
                     </div>

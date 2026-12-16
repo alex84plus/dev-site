@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import './Styles/theme.css';
-import './Compoments/pcrig.css';
+import './Components/pcrig.css';
 // Computer screen
 import computerScreen from '../assets/Art/computer-screen.png';
 import computerLight from '../assets/Art/computer-light.png';
