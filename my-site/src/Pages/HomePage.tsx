@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import './Styles/theme.css';
+import './Compoments/pcrig.css';
 // Computer screen
 import computerScreen from '../assets/Art/computer-screen.png';
 import computerLight from '../assets/Art/computer-light.png';
@@ -11,6 +12,8 @@ import greenButton from '../assets/Art/green-light-button.png';
 import breadboard from '../assets/Art/light-switch.png';
 // Verlet ropes
 import { LightRopes } from './Components/LightRopes';
+// Squirrel computer
+import MovingPC from './Components/MovingPC';
 
 import {
     INITIAL_POWER,
@@ -51,6 +54,7 @@ export default function HomePage() {
         and a regular navigation bar sidebar. */}
 
         <LightRopes activeColors={power} />
+        <MovingPC />
 
         <div className="home-page-content">
             {/* Right. */}

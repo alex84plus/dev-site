@@ -309,7 +309,7 @@ export default function VerletLightRope({
       ctx.lineWidth = 3;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.strokeStyle = "#575b60";
+      ctx.strokeStyle = "#561911";
       ctx.beginPath();
       nodes.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
       ctx.stroke();
@@ -343,7 +343,7 @@ export default function VerletLightRope({
         ctx.restore();
       }
 
-      ctx.fillStyle = "#777";
+      ctx.fillStyle = "#561911";
       for (const p of nodes) {
         if (p.invMass !== 0) continue;
         ctx.beginPath();
@@ -477,21 +477,21 @@ export function LightRopes({
           lights={["red", "yellow", "green", "red", "yellow", "green"]}
           anchorMode="both"
           startAnchor={{ x: 800, y: 55 }}
-          endAnchor={{ x: 200, y: 55 }}
+          endAnchor={{ x: 50, y: 55 }}
           width={900}
           height={760}
           segments={28}
-          ropeLength={700}
+          ropeLength={600}
           lightScale={0.6}
           />
       </div>
       <div className="rope-2">
         <VerletLightRope
           activeColors={activeColors}
-          lights={["red", "yellow", "green", "red"]}
+          lights={["red", "yellow", "green", "red", "yellow"]}
           anchorMode="start"
           startAnchor={{ x: 200, y: 55 }}
-          endAnchor={{ x: 200, y: 355 }}
+          endAnchor={{ x: 50, y: 355 }}
           width={900}
           height={760}
           segments={28}

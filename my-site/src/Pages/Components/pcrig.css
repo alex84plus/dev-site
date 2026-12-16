@@ -1,0 +1,33 @@
+.pc {
+    position: absolute;
+    left: 50px;
+    top: 275px;
+    z-index: 5;
+}
+
+.bone {
+    position: absolute;
+    will-change: transform;
+}
+
+.pc-upperarm {
+    left: 50px;
+    top: 250;
+    transform-origin: 27px 185px;
+    z-index: 6;
+}
+
+.pc-forearm {
+    left: 50px;
+    top: 50px;
+    transform-origin: 18px 175px;
+    z-index: 7;
+
+}
+
+.monitor {
+    left: 50px;
+    top: 50px;
+    transform-origin: 110px 335px;
+    z-index: 8;
+}

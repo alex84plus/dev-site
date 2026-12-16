@@ -25,15 +25,15 @@ body {
 .computer-screen {
     position: absolute;
     left: 200px;
-    top: 100px;
-    z-index: 5;
+    top: -135px;
+    z-index: 4;
     scale: 50%;
 }
 .computer-light {
     position: absolute;
     left: 200px;
-    top: 100px;
-    z-index: 6;
+    top: -135px;
+    z-index: 5;
     animation: computer-light 6s infinite;
     scale:50%;
 }
@@ -56,7 +56,7 @@ body {
 .light-ropes {
     position: absolute;
     inset: 0;
-    z-index: 7;
+    z-index: 10;
     pointer-events: none;
 }
 
@@ -68,29 +68,27 @@ body {
     position: absolute;
     left: 0;
     top: 0;
-    width: 900px;
 }
 
 .rope-2 {
     position: absolute;
     left: 0;
     top: 0;
-    width: 900px;
 }
 
 .breadboard {
     position: absolute;
     left: 690px;
-    top: 0px;
-    z-index: 7;
+    top: -100px;
+    z-index: 9;
     scale: 50%;
 }
 
 .green-button {
     position: absolute;
     left: 815px;
-    top: 150px;
-    z-index: 8;
+    top: 50px;
+    z-index: 10;
     scale:50%;
     filter: drop-shadow(0 0 .9rem #efa675ac);
 }
@@ -98,8 +96,8 @@ body {
 .yellow-button {
     position: absolute;
     left: 845px;
-    top: 180px;
-    z-index: 8;
+    top: 80px;
+    z-index: 10;
     scale:50%;
     filter: drop-shadow(0 0 .9rem #518425ac);
 }
@@ -107,8 +105,8 @@ body {
 .red-button {
     position: absolute;
     left: 875px;
-    top: 215px;
-    z-index: 8;
+    top: 115px;
+    z-index: 10;
     scale:50%;
     filter: drop-shadow(0 0 .9rem #ca2a15ac);
 }
