@@ -104,11 +104,11 @@ export default function TypingSquirrel() {
             frames: 5,
             fps: 5,
             frameDurations: [
-                1500,
-                800,
-                600,
-                800,
                 1000,
+                500,
+                300,
+                500,
+                800,
             ]
         });
 
@@ -145,7 +145,7 @@ export default function TypingSquirrel() {
     },[]);
 
     return ( 
-        <canvas ref={canvasRef} className="squirrel" width={1120} height={1028}/>
+        <canvas ref={canvasRef} className="squirrel img-hues" width={1120} height={1028}/>
     )
 
 }

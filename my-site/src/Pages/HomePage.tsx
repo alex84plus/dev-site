@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import './Styles/theme.css';
 import './Components/pcrig.css';
+// Scene lighting
+import HueChange from './Components/HueChange';
 // Computer screen
 import computerScreen from '../assets/Art/computer-screen.png';
 import computerLight from '../assets/Art/computer-light.png';
@@ -15,6 +17,7 @@ import { LightRopes } from './Components/LightRopes';
 // Squirrel computer
 import MovingPC from './Components/MovingPC';
 // Typing squirrel...
+import TypingSquirrel from './Components/TypingSquirrel';
 
 import {
     INITIAL_POWER,
@@ -25,9 +28,6 @@ import type {
     LightColor,
     LightPowerMap
 } from './Components/LightRopes';
-import TypingSquirrel from './Components/TypingSquirrel';
-
-
 
 export default function HomePage() {
  const navigate = useNavigate();
@@ -54,7 +54,7 @@ export default function HomePage() {
         {/* Home page is made of two sections, 
         an interactive art based navigation interface
         and a regular navigation bar sidebar. */}
-
+        <HueChange power={power} />
         <LightRopes activeColors={power} />
         <MovingPC />
         <TypingSquirrel />
@@ -63,7 +63,7 @@ export default function HomePage() {
             {/* Right. */}
             <div className="interface">
                 <div className="computer-screen">
-                    <img src={computerScreen} alt="Projects" onClick={computerClick} />
+                    <img className="img-hues" src={computerScreen} alt="Projects" onClick={computerClick} />
                 </div>
                 <div className="computer-light">
                     <img src={computerLight} alt="Projects" onClick={computerClick} />
@@ -80,7 +80,7 @@ export default function HomePage() {
                   <img src={greenButton} alt="Green Light" onClick={() => toggleColor('green')} />
               </div>
               <div className="breadboard">
-                  <img src={breadboard} alt="Light Switch" />
+                  <img className="img-hues" src={breadboard} alt="Light Switch" />
               </div>
             </div>
             {/* Left. */}
