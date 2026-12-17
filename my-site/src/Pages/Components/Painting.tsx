@@ -113,22 +113,22 @@ export function PaintingAnimation({
         if (!spriteRef.current) {
             spriteRef.current = new Sprite({
                 image: paintingSheet,
-                width: 560,
+                width: 590,
                 height: 1458,
                 frames: 12,
                 fps: 5,
                 frameDurations: [
+                    200,
+                    200,
+                    100,
+                    100,
                     100,
                     100,
                     50,
                     50,
                     50,
-                    50,
-                    35,
-                    35,
-                    50,
-                    50,
-                    100
+                    100,
+                    200
                 ]
             });
         }
