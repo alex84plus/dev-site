@@ -4,7 +4,8 @@
   height:0;
   position:absolute;
   top:550px;
-  left:75px
+  left:90px;
+  scale: 90%;
 }
 .bone {
   will-change:transform;
@@ -72,9 +73,10 @@
   position: absolute;
   scale:50%;
   z-index:8;
-  top:550px;
-  left:345px;
+  top:575px;
+  left:275px;
   animation: keyboard 6s ease-in-out infinite;
+  scale: 45%;
 }
 
 @keyframes upper-idle {

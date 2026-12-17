@@ -7,6 +7,8 @@ import HueChange from './Components/HueChange';
 // Computer screen
 import computerScreen from '../assets/Art/computer-screen.png';
 import computerLight from '../assets/Art/computer-light.png';
+// Gallery
+import PaintingCanvas from './Components/Painting'
 // Lights
 import redButton from '../assets/Art/red-light-button.png';
 import yellowButton from '../assets/Art/yellow-light-button.png';
@@ -58,6 +60,7 @@ export default function HomePage() {
         <LightRopes activeColors={power} />
         <MovingPC />
         <TypingSquirrel />
+        <PaintingCanvas />
 
         <div className="home-page-content">
             {/* Right. */}

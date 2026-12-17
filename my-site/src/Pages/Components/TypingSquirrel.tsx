@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import squirrelSheet from '../../assets/Art/squirrel-sprite.png';
 
-interface SpriteConfig {
+export interface SpriteConfig {
     image: string;
     width: number;
     height: number;
@@ -11,7 +11,7 @@ interface SpriteConfig {
     frameDurations?: number[];
 }
 
-class Sprite {
+export class Sprite {
     image: HTMLImageElement;
     width: number;
     height: number;
@@ -38,7 +38,7 @@ class Sprite {
         this.image.src = config.image;
     }
 
-    update(time: number): void {
+    public update(time: number): void {
         this.elapsedTime += time;
 
         while (
@@ -60,7 +60,7 @@ class Sprite {
         }
     }
 
-    draw(
+    public draw(
         ctx: CanvasRenderingContext2D,
         x: number,
         y: number,
