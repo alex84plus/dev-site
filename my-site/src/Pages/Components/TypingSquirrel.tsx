@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router';
 
 import squirrelSheet from '../../assets/Art/squirrel-sprite.png';
 
@@ -88,6 +89,12 @@ export class Sprite {
 export default function TypingSquirrel() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
+    const navigate = useNavigate();
+
+    const squirrelClick = () => {
+        navigate('/about');
+    };
+
     useEffect(() => {
         const canvas = canvasRef.current;
         if(!canvas) return;
@@ -145,7 +152,7 @@ export default function TypingSquirrel() {
     },[]);
 
     return ( 
-        <canvas ref={canvasRef} className="squirrel img-hues" width={1120} height={1028}/>
+        <canvas ref={canvasRef} className="squirrel img-hues" width={1120} height={1028} onClick={squirrelClick}/>
     )
 
 }

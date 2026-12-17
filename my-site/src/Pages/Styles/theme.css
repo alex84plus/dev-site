@@ -147,16 +147,18 @@ body {
 
 .drum-set {
     position: absolute;
-    left: 400px;
-    top: -300px;
-    z-index: 4;
+    left: 290px;
+    top: -120px;
+    z-index: 3;
+    scale: 45%;
 }
 
 .seat-drum {
     position: absolute;
-    left: 0px;
-    top: -350px;
+    left: 90px;
+    top: 600px;
     z-index: 5;
+    scale: 40%;
 }
 
 .img-hues {
