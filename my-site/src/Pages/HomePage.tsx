@@ -20,6 +20,9 @@ import { LightRopes } from './Components/LightRopes';
 import MovingPC from './Components/MovingPC';
 // Typing squirrel...
 import TypingSquirrel from './Components/TypingSquirrel';
+// Background
+import drumset from '../assets/Art/drums.png';
+import seatdrum from '../assets/Art/seat-drum.png';
 
 import {
     INITIAL_POWER,
@@ -85,6 +88,14 @@ export default function HomePage() {
               <div className="breadboard">
                   <img className="img-hues" src={breadboard} alt="Light Switch" />
               </div>
+            </div>
+            <div className="background">
+                <div className="drum-set">
+                    <img className="img-hues" src={drumset} />
+                </div>
+                <div className="seat-drum">
+                    <img className="img-hues" src={seatdrum} />
+                </div>
             </div>
             {/* Left. */}
             <div className="navigation-sidebar">
